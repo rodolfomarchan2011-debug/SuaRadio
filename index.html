@@ -176,6 +176,7 @@ let ytIds = [], ytIndex = 0, ytTocadosDesdeLocal = 0, ytAtualPos = -1;
 let locais = [], localIndex = 0;
 let tocandoLocal = false, timerMin = null, minCont = 0;
 let tocandoYT = false, ytInicial = null; // tocandoYT = está tocando YT agora; ytInicial = vídeo a abrir ao restaurar
+let pausado = false, retryT = null;     // pausado = PAUSAR ligado: nada toca sozinho; retryT = tentativas pendentes
 
 function log(msg) {
   const el = document.getElementById('log');
@@ -183,6 +184,7 @@ function log(msg) {
   el.innerHTML = `[${h}] ${msg}<br>` + el.innerHTML;
 }
 function setStatus(msg) { document.getElementById('status').innerHTML = msg; }
+function pararRetries(){ if (retryT) { clearTimeout(retryT); retryT = null; } }
 
 function extrairID(url) {
   url = url.trim(); if (!url) return null;
@@ -277,16 +279,20 @@ function tocarYTPos(i, tent) {
   if (!ytReady || !ytPlayer || !ytPlayer.loadVideoById) {
     if (tent > 10) { setStatus('❌ Player não respondeu. Clique em 🔄 Reconectar YouTube.'); return; }
     setStatus(`⏳ Carregando player... (${tent+1}/10)`);
-    setTimeout(()=>tocarYTPos(i, tent+1), 1000); return;
+    pararRetries(); retryT = setTimeout(()=>{ retryT = null; if (!pausado) tocarYTPos(i, tent+1); }, 1000); return;
   }
+  pausado = false; // clique do usuário manda
   ytIndex = i; tocarYTProximo();
 }
 
 function onYTState(e) {
   // 0 = ended, 1 = playing, 2 = paused
+  if (e.data === 1) { pausado = false; tocandoYT = true; }   // tocou = usuário mandou tocar
+  if (e.data === 2) { tocandoYT = false; }
   if (e.data === 1 && !tocandoLocal && ytAtualPos>=0 && ytIds[ytAtualPos]) {
     if (!fadeIv) { try { if (ytPlayer && ytPlayer.setVolume) ytPlayer.setVolume(ytEff(ytIds[ytAtualPos])); } catch(_){} }
   }
+  if (pausado) return; // PAUSADO: não avança sozinho pro próximo
   if (e.data === 0 && !tocandoLocal) {
     ytTocadosDesdeLocal++;
     log(`🎬 YT terminou (${ytTocadosDesdeLocal} desde último local).`);
@@ -417,6 +423,7 @@ function fadeYT(para, ms, done){
 }
 // Pré-fade: só baixa o YouTube no finalzinho do vídeo (transição suave pro seu MP3)
 setInterval(()=>{
+  if (pausado) return;
   if (fadeMs <= 0 || fadeIv) return;
   if (tocandoLocal) { preFadeYT = false; return; }
   try {
@@ -434,6 +441,7 @@ const localAudio = document.getElementById('localPlayer');
 let ytRetomar = false;
 function voltarYT() {
   tocandoLocal = false; ytTocadosDesdeLocal = 0; minCont = 0;
+  if (pausado) return; // não volta a tocar nada se está pausado
   if (ytRetomar) {
     ytRetomar = false;
     try {
@@ -450,9 +458,12 @@ function voltarYT() {
   tocarYTProximo();
 }
 localAudio.addEventListener('ended', () => {
+  if (pausado) return; // terminou o MP3 mas está pausado: não emenda outro
   log('🎵 Minha música terminou.');
   voltarYT();
 });
+// se o usuário der play no player de baixo, destrava o pause
+localAudio.addEventListener('play', () => { pausado = false; });
 
 // ===== MP3s ONLINE (pasta musicas/) + LOCAIS somados =====
 let onlineLocais = [];
@@ -513,6 +524,7 @@ function pararContagem() {
 function tocarLocalAgora() {
   if (contaLocalTimer) { pararContagem(); setStatus('⏹️ Contagem de 10s cancelada.'); log('⏹️ Contagem cancelada.'); return; }
   if (!todosLocais().length) { alert('Adicione MP3 temporário ou coloque MP3 na pasta musicas/.'); return; }
+  pausado = false; // usuário pediu para tocar: destrava o pause
   if (!document.getElementById('autoDJ').checked) document.getElementById('autoDJ').checked = true;
   const btn = document.getElementById('btnTocarAgora');
   contaLocalSeg = 10;
@@ -538,7 +550,7 @@ function testar10s() { tocarLocalAgora(); } // mesma regra: clicar e aguardar 10
 
 // ===== Fluxo principal =====
 function tocarYT(id) {
-  if (!ytReady || !ytPlayer || !ytPlayer.loadVideoById) { setStatus('⏳ Player carregando, tentando de novo...'); setTimeout(()=>tocarYT(id), 1200); return; }
+  if (!ytReady || !ytPlayer || !ytPlayer.loadVideoById) { setStatus('⏳ Player carregando, tentando de novo...'); pararRetries(); retryT = setTimeout(()=>{ retryT = null; if (!pausado) tocarYT(id); }, 1200); return; }
   tocandoLocal = false;
   preFadeYT = false;
   localAudio.pause();
@@ -560,38 +572,56 @@ function tocarYTProximo() {
 }
 function iniciarRadio(tent) {
   tent = tent || 0;
+  pausado = false; pararRetries(); // apertar Iniciar sempre destrava
   if (!ytReady || !ytPlayer || !ytPlayer.loadVideoById) {
     if (tent > 12) { setStatus('❌ Player não carregou. Clique em 🔄 Reconectar YouTube e tente de novo. Desative AdBlock.'); log('❌ Falha ao iniciar: API bloqueada.'); return; }
     setStatus(`⏳ Conectando YouTube... (${tent+1}) não precisa abrir outra janela.`);
-    setTimeout(()=>iniciarRadio(tent+1), 1000); return;
+    retryT = setTimeout(()=>{ retryT = null; if (!pausado) iniciarRadio(tent+1); }, 1000); return;
   }
   if (!ytIds.length) carregarYT();
   if (!ytIds.length) return;
-  // timer por minutos
   salvarLocal();
   // libera áudio no celular (precisa de 1 toque)
   try { localAudio.muted = true; localAudio.play().then(()=>localAudio.pause()).catch(()=>{}); localAudio.muted = false; } catch(e){}
-  const cadaMin = parseInt(document.getElementById('cfgCadaMin').value || '0');
-  clearInterval(timerMin);
-  if (cadaMin > 0) {
-    minCont = 0;
-    log(`⏱️ Timer ligado: sua gravação a cada ${cadaMin} min. Deixe a tela aberta.`);
-    timerMin = setInterval(() => {
-      if (tocandoLocal) return;
-      minCont++;
-      log(`⏱️ ${minCont}/${cadaMin} min...`);
-      if (minCont >= cadaMin && todosLocais().length && document.getElementById('autoDJ').checked) {
-        minCont = 0; tocarLocal(true);
-      }
-    }, 60000);
-  }
+  ligarTimerMin();
   ytIndex = ytIndex % ytIds.length;
   tocarYT(ytIds[ytIndex % ytIds.length]); ytIndex++;
   log('🚀 SuaRadio no ar (modo pessoal).');
 }
-function pausarTudo() { pararContagem(); try{ytPlayer.pauseVideo();}catch(e){} localAudio.pause(); tocandoYT = false; renderYTList(); setStatus('⏸️ Pausado.'); }
+// timer "a cada X minutos" — só dispara com a rádio no ar (nunca pausado)
+function ligarTimerMin() {
+  clearInterval(timerMin); timerMin = null;
+  const cadaMin = parseInt(document.getElementById('cfgCadaMin').value || '0');
+  if (!(cadaMin > 0)) return;
+  minCont = 0;
+  log(`⏱️ Timer ligado: sua gravação a cada ${cadaMin} min. Deixe a tela aberta.`);
+  timerMin = setInterval(() => {
+    if (pausado) return;    // PAUSADO: timer não dispara vinheta
+    if (tocandoLocal) return;
+    minCont++;
+    log(`⏱️ ${minCont}/${cadaMin} min...`);
+    if (minCont >= cadaMin && todosLocais().length && document.getElementById('autoDJ').checked) {
+      minCont = 0; tocarLocal(true);
+    }
+  }, 60000);
+}
+function pausarTudo() {
+  pararContagem();          // cancela contagem de 10s do "minha música agora"
+  pausado = true;           // trava TODAS as automações até apertar Iniciar/Próxima
+  pararRetries();           // mata tentativas pendentes de reconectar/tocar
+  clearInterval(timerMin); timerMin = null; minCont = 0; // timer de minutos não dispara mais
+  pararFade();
+  ytRetomar = false;
+  try{ ytPlayer.pauseVideo(); }catch(e){}
+  localAudio.pause();
+  tocandoYT = false; renderYTList(); renderFila();
+  setStatus('⏸️ Pausado — nada toca sozinho. Aperte <b>▶️ Iniciar rádio</b> ou <b>⏭️ Próxima</b>.');
+  log('⏸️ Pausado: timer, automações e tentativas pendentes cancelados.');
+}
 function proximo() {
   pararContagem();
+  pausado = false;
+  ligarTimerMin(); // volta o timer "a cada X min" se estiver configurado
   if (tocandoLocal) { localAudio.pause(); tocandoLocal=false; ytTocadosDesdeLocal=0; ytRetomar=false; tocarYTProximo(); }
   else { ytTocadosDesdeLocal++; deveIntercalar() ? tocarLocal(false) : tocarYTProximo(); }
 }
@@ -599,7 +629,7 @@ function renderFila() {
   document.getElementById('fila').innerHTML =
     `<span class="pill">YT: ${ytIds.length} vídeos (pos ${ytIndex})</span> ` +
     `<span class="pill local">Online: ${onlineLocais.length} + Temp: ${locais.length} = ${todosLocais().length}</span> ` +
-    `<span class="pill">${tocandoLocal ? '🎙️ TOCANDO MP3' : '▶️ YOUTUBE'}</span>`;
+    `<span class="pill">${pausado ? '⏸️ PAUSADO' : (tocandoLocal ? '🎙️ TOCANDO MP3' : '▶️ YOUTUBE')}</span>`;
 }
 
 // ===== Ao abrir/recarregar: volta a última playlist e a posição de onde parou =====
