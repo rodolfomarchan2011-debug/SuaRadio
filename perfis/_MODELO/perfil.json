@@ -1,0 +1,18 @@
+{
+  "empresa": "NOME DA EMPRESA",
+  "slug": "slug-da-empresa",
+  "criado": "AAAA-MM-DD",
+  "vozes": {
+    "plataforma": "Google AI Studio",
+    "feminino": "FOLA",
+    "masculino": "ELIO"
+  },
+  "locucoes": [
+    {
+      "arquivo": "audio/arquivo.mp3",
+      "duracao_s": 0,
+      "transcricao": "textos/transcricoes.json",
+      "texto": "texto da locução"
+    }
+  ]
+}

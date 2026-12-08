@@ -1,3 +1,78 @@
 [
-  { "nome": "Exemplo - coloque seu MP3 na pasta musicas/", "arquivo": "exemplo.mp3" }
+  {
+    "nome": "01 ELIO · Mercearia e temperos",
+    "arquivo": "01_elio_mercearia.mp3"
+  },
+  {
+    "nome": "02 FOLA · Carnes suínas",
+    "arquivo": "02_fola_suinas.mp3"
+  },
+  {
+    "nome": "03 ELIO · Hambúrguer de costela",
+    "arquivo": "03_elio_hamburguer.mp3"
+  },
+  {
+    "nome": "04 FOLA · Clube de Vantagens",
+    "arquivo": "04_fola_clube.mp3"
+  },
+  {
+    "nome": "05 ELIO · Linguiças",
+    "arquivo": "05_elio_linguicas.mp3"
+  },
+  {
+    "nome": "06 FOLA · Sobremesas",
+    "arquivo": "06_fola_sobremesa.mp3"
+  },
+  {
+    "nome": "07 ELIO · Cortes especiais",
+    "arquivo": "07_elio_cortes.mp3"
+  },
+  {
+    "nome": "08 FOLA · Convite da casa",
+    "arquivo": "08_fola_convite.mp3"
+  },
+  {
+    "nome": "09 ELIO · Frango",
+    "arquivo": "09_elio_frango.mp3"
+  },
+  {
+    "nome": "10 FOLA · Linguiça de costela",
+    "arquivo": "10_fola_linguica.mp3"
+  },
+  {
+    "nome": "11 ELIO · Sobremesas",
+    "arquivo": "11_elio_sobremesa.mp3"
+  },
+  {
+    "nome": "12 FOLA · Clube de Vantagens",
+    "arquivo": "12_fola_clube.mp3"
+  },
+  {
+    "nome": "13 ELIO · Frango",
+    "arquivo": "13_elio_frango.mp3"
+  },
+  {
+    "nome": "14 FOLA · Mercearia e temperos",
+    "arquivo": "14_fola_mercearia.mp3"
+  },
+  {
+    "nome": "15 ELIO · Clube de Vantagens",
+    "arquivo": "15_elio_clube.mp3"
+  },
+  {
+    "nome": "16 FOLA · Carnes suínas",
+    "arquivo": "16_fola_suinas.mp3"
+  },
+  {
+    "nome": "17 ELIO · Bebidas",
+    "arquivo": "17_elio_bebidas.mp3"
+  },
+  {
+    "nome": "18 FOLA · Frango",
+    "arquivo": "18_fola_frango.mp3"
+  },
+  {
+    "nome": "19 ELIO · Clube de Vantagens",
+    "arquivo": "19_elio_clube.mp3"
+  }
 ]

@@ -1,0 +1,15 @@
+{
+  "plataforma": "Google AI Studio",
+  "vozes": {
+    "FOLA": {
+      "genero": "feminino",
+      "papel": "locutora principal",
+      "perfis": ["diana"]
+    },
+    "ELIO": {
+      "genero": "masculino",
+      "papel": "locutor",
+      "perfis": []
+    }
+  }
+}

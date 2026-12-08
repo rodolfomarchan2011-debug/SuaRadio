@@ -13,3 +13,5 @@ chave*.txt
 *key*.txt
 *api*.txt
 .env
+# audio bruto dos perfis nao sobe (o site usa musicas/)
+perfis/*/audio/
