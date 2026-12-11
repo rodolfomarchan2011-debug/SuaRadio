@@ -203,11 +203,11 @@ function criarPlayer(videoId) {
   ytPlayer = new YT.Player('yt-player', {
     height: '100%', width: '100%',
     videoId: videoId || ytInicial || 'K44oVjSPbbk',
-    playerVars: { rel: 0, autoplay: 0 },
+    playerVars: { rel: 0, autoplay: 0, origin: location.origin, enablejsapi: 1 },
     events: {
       'onReady': () => { ytReady = true; log('✅ Player YouTube pronto. Pode apertar Iniciar.'); setStatus('✅ Player pronto. Aperte Iniciar rádio.'); try{ajustarVolumes();}catch(e){} },
       'onStateChange': onYTState,
-      'onError': (e)=>{ log('❌ Erro YT: '+e.data+' (150/101 = dono bloqueou embed, troque o vídeo).'); }
+      'onError': (e)=> onYTErro(e.data)
     }
   });
 }
@@ -219,11 +219,43 @@ function reconectarPlayer() {
 }
 setTimeout(()=>{ if(!ytReady) log('⚠️ Se player não conectou: desative AdBlock pra youtube.com e clique em 🔄 Reconectar.'); }, 8000);
 
+// ===== Vídeos bloqueados/privados (erro 100/101/150/152/153) =====
+let bloqueados = new Set();
+try { bloqueados = new Set(JSON.parse(localStorage.getItem('sr_bloq') || '[]')); } catch(e){ bloqueados = new Set(); }
+function salvarBloqueados(){ try { localStorage.setItem('sr_bloq', JSON.stringify([...bloqueados])); } catch(e){} }
+function idBloqueado(id){ return bloqueados.has(id); }
+function proximoIdDisponivel() {
+  const total = ytIds.length; if (!total) return null;
+  for (let k = 0; k < total; k++) {
+    const pos = (ytIndex + k) % total;
+    const id = ytIds[pos];
+    if (!bloqueados.has(id)) { ytIndex = pos + 1; return id; }
+  }
+  return null;
+}
+function onYTErro(code) {
+  code = Number(code);
+  const alvo = (ytAtualPos >= 0 && ytIds[ytAtualPos]) ? ytIds[ytAtualPos] : null;
+  const embed = [2, 100, 101, 150, 152, 153].includes(code);
+  log(`❌ Erro YT ${code}` + (alvo ? ` no vídeo ${alvo}` : '') + (embed ? ' — vídeo privado/removido ou dono bloqueou o embed.' : ' (erro do player).'));
+  if (!embed) return;
+  if (alvo) { bloqueados.add(alvo); salvarBloqueados(); }
+  const prox = proximoIdDisponivel();
+  if (prox) {
+    setStatus('⚠️ Vídeo indisponível — pulando para o próximo...');
+    setTimeout(()=>{ if (!pausado) tocarYT(prox); }, 1200);
+  } else {
+    tocandoYT = false; renderYTList(); renderFila();
+    setStatus('❌ Nenhum vídeo dessa playlist pode tocar (privado, removido ou bloqueado pelo dono). Cole outro link.');
+  }
+}
+
 function carregarYT() {
   const linhas = document.getElementById('ytUrls').value.split('\n');
   ytIds = linhas.map(extrairID).filter(Boolean);
   ytIndex = 0; ytTocadosDesdeLocal = 0; ytAtualPos = -1; tocandoYT = false;
   if (!ytIds.length) { alert('Cole ao menos 1 link válido do YouTube.'); return; }
+  bloqueados = new Set(); salvarBloqueados(); // playlist nova: tenta de novo do zero
   ytInicial = null;
   salvarLocal(); guardarPos();
   log(`✅ ${ytIds.length} vídeos carregados.`);
@@ -243,7 +275,13 @@ function restaurarPlaylist() {
   ytAtualPos = (pos >= 0 && pos < ytIds.length) ? pos : -1;
   ytIndex = (idx >= 0 && idx < ytIds.length) ? idx : 0;
   tocandoYT = false;
-  ytInicial = (ytAtualPos >= 0) ? ytIds[ytAtualPos] : ytIds[0];
+  // não abre o player num vídeo que já falhou: procura o primeiro disponível
+  let iniPos = (ytAtualPos >= 0) ? ytAtualPos : 0;
+  for (let k = 0; k < ytIds.length; k++) {
+    const p = (iniPos + k) % ytIds.length;
+    if (!bloqueados.has(ytIds[p])) { iniPos = p; break; }
+  }
+  ytInicial = ytIds[iniPos];
   renderYTList(); renderFila();
   const onde = ytAtualPos >= 0 ? `último: ${ytAtualPos+1}/${ytIds.length}` : 'começa do 1º';
   log(`💾 Playlist restaurada: ${ytIds.length} vídeos (${onde}). Aperte ▶️ Iniciar rádio.`);
@@ -258,16 +296,19 @@ function renderYTList() {
     return t ? new Date(t).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
   } catch(e){ return ''; } })();
   const prox = ytIds.length ? (ytIndex % ytIds.length) : -1;
+  const nBloq = ytIds.filter(id => bloqueados.has(id)).length;
   document.getElementById('ytCount').textContent = ytIds.length
-    ? `${ytIds.length} vídeos na programação 💾 salva no navegador${quando ? ' em ' + quando : ''}`
+    ? `${ytIds.length} vídeos na programação 💾 salva no navegador${quando ? ' em ' + quando : ''}${nBloq ? ` · ⛔ ${nBloq} bloqueado(s)` : ''}`
     : 'Nenhum vídeo ainda.';
   box.innerHTML = ytIds.map((id,i)=>{
-    const ativo = (i === ytAtualPos && !tocandoLocal && tocandoYT) ? 'tocando' : '';
-    const badge = (i === ytAtualPos && !tocandoLocal && tocandoYT) ? '▶️ TOCANDO'
+    const bloq = bloqueados.has(id);
+    const ativo = (!bloq && i === ytAtualPos && !tocandoLocal && tocandoYT) ? 'tocando' : '';
+    const badge = bloq ? '⛔ BLOQUEADO'
+                : (i === ytAtualPos && !tocandoLocal && tocandoYT) ? '▶️ TOCANDO'
                 : (i === prox && !tocandoYT) ? '⏭️ PRÓXIMO'
                 : `${i+1}`;
     const vv = ytVolMap[id]!==undefined?ytVolMap[id]:100;
-    return `<div class="yt-item ${ativo}">
+    return `<div class="yt-item ${ativo}"${bloq ? ' style="opacity:.45"' : ''}>
       <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" loading="lazy" onerror="this.style.opacity=.2" onclick="tocarYTPos(${i})" style="cursor:pointer">
       <div class="t"><b onclick="tocarYTPos(${i})" style="cursor:pointer">${id}</b><small>youtube.com/watch?v=${id}</small><br><small>vol <span id="yv_${id}">${vv}</span>%</small> <input type="range" min="0" max="100" value="${vv}" style="width:55%" onclick="event.stopPropagation()" oninput="setYTVol('${id}',this.value)"></div>
       <span class="yt-badge">${badge}</span>
@@ -276,6 +317,10 @@ function renderYTList() {
 }
 function tocarYTPos(i, tent) {
   tent = tent || 0;
+  if (ytIds[i] && bloqueados.has(ytIds[i])) {
+    setStatus('⛔ Esse vídeo está bloqueado (privado/removido). Cole outro link e clique em Carregar YouTube.');
+    log('⛔ Vídeo bloqueado: ' + ytIds[i]); return;
+  }
   if (!ytReady || !ytPlayer || !ytPlayer.loadVideoById) {
     if (tent > 10) { setStatus('❌ Player não respondeu. Clique em 🔄 Reconectar YouTube.'); return; }
     setStatus(`⏳ Carregando player... (${tent+1}/10)`);
@@ -566,7 +611,13 @@ function tocarYT(id) {
 }
 function tocarYTProximo() {
   if (!ytIds.length) { setStatus('Adicione links do YouTube.'); return; }
-  const id = ytIds[ytIndex % ytIds.length]; ytIndex++;
+  const id = proximoIdDisponivel();
+  if (!id) {
+    tocandoYT = false; renderYTList(); renderFila();
+    setStatus('❌ Nenhum vídeo dessa playlist pode tocar (privado, removido ou bloqueado pelo dono). Cole outro link.');
+    log('❌ Playlist sem vídeos disponíveis — todos bloqueados.');
+    return;
+  }
   guardarPos();
   tocarYT(id);
 }
@@ -584,8 +635,7 @@ function iniciarRadio(tent) {
   // libera áudio no celular (precisa de 1 toque)
   try { localAudio.muted = true; localAudio.play().then(()=>localAudio.pause()).catch(()=>{}); localAudio.muted = false; } catch(e){}
   ligarTimerMin();
-  ytIndex = ytIndex % ytIds.length;
-  tocarYT(ytIds[ytIndex % ytIds.length]); ytIndex++;
+  tocarYTProximo();
   log('🚀 SuaRadio no ar (modo pessoal).');
 }
 // timer "a cada X minutos" — só dispara com a rádio no ar (nunca pausado)
