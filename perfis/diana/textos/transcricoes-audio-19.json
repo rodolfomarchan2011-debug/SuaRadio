@@ -1,0 +1,544 @@
+[
+  {
+    "arquivo": "01_elio_mercearia.mp3",
+    "duracao": 27.57,
+    "idioma_prob": 1,
+    "texto": "Você está ouvindo a Rádio Diana e eu vim te lembrar. Além de todo tipo de carne, a gente tem uma linha completa de temperos, molhos e farofas. E tem mais, uma linha completa de mercearia com tudo que você precisa no dia a dia. Aqui você encontra o que procura. E um pouco mais. Aproveite e participe do Clube de Vantagens Diana. Casa de Carnes Diana.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 3.72,
+        "texto": "Você está ouvindo a Rádio Diana e eu vim te lembrar."
+      },
+      {
+        "ini": 3.72,
+        "fim": 10.68,
+        "texto": "Além de todo tipo de carne, a gente tem uma linha completa de temperos, molhos e farofas."
+      },
+      {
+        "ini": 10.68,
+        "fim": 17.14,
+        "texto": "E tem mais, uma linha completa de mercearia com tudo que você precisa no dia a dia."
+      },
+      {
+        "ini": 17.14,
+        "fim": 21.24,
+        "texto": "Aqui você encontra o que procura. E um pouco mais."
+      },
+      {
+        "ini": 21.24,
+        "fim": 27.52,
+        "texto": "Aproveite e participe do Clube de Vantagens Diana. Casa de Carnes Diana."
+      }
+    ]
+  },
+  {
+    "arquivo": "02_fola_suinas.mp3",
+    "duracao": 18.45,
+    "idioma_prob": 1,
+    "texto": "Atenção a apreciadores de carne suína. Aqui na casa de Carnes Diana tem a panceta e o lombo suíno seringado que já virou fama na região. Soltinho, saboroso, perfeito para qualquer ocasião. Casa de Carnes Diana. Tradição e sabor.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 8.0,
+        "texto": "Atenção a apreciadores de carne suína. Aqui na casa de Carnes Diana tem a panceta e o lombo suíno"
+      },
+      {
+        "ini": 8.0,
+        "fim": 15.64,
+        "texto": "seringado que já virou fama na região. Soltinho, saboroso, perfeito para qualquer ocasião. Casa"
+      },
+      {
+        "ini": 15.64,
+        "fim": 18.0,
+        "texto": "de Carnes Diana. Tradição e sabor."
+      }
+    ]
+  },
+  {
+    "arquivo": "03_elio_hamburguer.mp3",
+    "duracao": 21.44,
+    "idioma_prob": 1,
+    "texto": "Prepare o apetite. Na Rádio Diana, o assunto agora é o nosso hambúrguer de costela, suculento, cheio de sabor, daqueles que você prova e já quer repetir. Faz a alegria da mesa e da família inteira. Peça para um dos nossos atendentes e leve o seu. Casa de Carnes Diana. O sabor que você procura.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 7.36,
+        "texto": "Prepare o apetite. Na Rádio Diana, o assunto agora é o nosso hambúrguer de costela, suculento,"
+      },
+      {
+        "ini": 7.36,
+        "fim": 13.8,
+        "texto": "cheio de sabor, daqueles que você prova e já quer repetir. Faz a alegria da mesa e da família"
+      },
+      {
+        "ini": 13.8,
+        "fim": 19.96,
+        "texto": "inteira. Peça para um dos nossos atendentes e leve o seu. Casa de Carnes Diana. O sabor"
+      },
+      {
+        "ini": 19.96,
+        "fim": 20.96,
+        "texto": "que você procura."
+      }
+    ]
+  },
+  {
+    "arquivo": "04_fola_clube.mp3",
+    "duracao": 25.96,
+    "idioma_prob": 1,
+    "texto": "Atenção, atenção. Novidade quentinha na casa de Carnes Diana. Chegou o Clube de Vantagens Diana. Toda compra gera pontos. E você troca esses pontos por produtos aqui mesmo na loja. E quem é do clube? Ainda tem ofertas e descontos exclusivos. Faça o seu cadastro no site casadecarnesdiana.com.br. Clube de Vantagens Diana. Quanto mais você compra, mais você ganha.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 8.12,
+        "texto": "Atenção, atenção. Novidade quentinha na casa de Carnes Diana. Chegou o Clube de Vantagens Diana."
+      },
+      {
+        "ini": 8.12,
+        "fim": 13.76,
+        "texto": "Toda compra gera pontos. E você troca esses pontos por produtos aqui mesmo na loja."
+      },
+      {
+        "ini": 13.76,
+        "fim": 22.08,
+        "texto": "E quem é do clube? Ainda tem ofertas e descontos exclusivos. Faça o seu cadastro no site casadecarnesdiana.com.br."
+      },
+      {
+        "ini": 22.08,
+        "fim": 25.92,
+        "texto": "Clube de Vantagens Diana. Quanto mais você compra, mais você ganha."
+      }
+    ]
+  },
+  {
+    "arquivo": "05_elio_linguicas.mp3",
+    "duracao": 24.22,
+    "idioma_prob": 1,
+    "texto": "Mais uma vez, aqui na Rádio Diana, pra te contar sobre as linguiças mais saborosas da nossa Casa de Carnes. Você já conhece a nossa Toscana Diana e a nossa linguiça de pimenta biquinho. Tem também a mista pimentada, e todas são uma delícia, e com o preço muito bom. Corre aqui, garanta sua. Casa de Carnes Diana. Qualidade e sabor em cada detalhe.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 7.14,
+        "texto": "Mais uma vez, aqui na Rádio Diana, pra te contar sobre as linguiças mais saborosas da nossa Casa de Carnes."
+      },
+      {
+        "ini": 7.14,
+        "fim": 12.06,
+        "texto": "Você já conhece a nossa Toscana Diana e a nossa linguiça de pimenta biquinho."
+      },
+      {
+        "ini": 12.06,
+        "fim": 18.12,
+        "texto": "Tem também a mista pimentada, e todas são uma delícia, e com o preço muito bom."
+      },
+      {
+        "ini": 18.12,
+        "fim": 24.1,
+        "texto": "Corre aqui, garanta sua. Casa de Carnes Diana. Qualidade e sabor em cada detalhe."
+      }
+    ]
+  },
+  {
+    "arquivo": "06_fola_sobremesa.mp3",
+    "duracao": 16.57,
+    "idioma_prob": 1,
+    "texto": "Seja bem-vindo, é hora da Rádio Diana. E não se esqueça, além de todos os tipos de cortes, a gente tem sobremesas. É isso mesmo, pão de alho doce, sorvetes e doces, além de brinquedos pra criançada. Casa de Carnes Diana.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 3.44,
+        "texto": "Seja bem-vindo, é hora da Rádio Diana."
+      },
+      {
+        "ini": 3.44,
+        "fim": 8.32,
+        "texto": "E não se esqueça, além de todos os tipos de cortes, a gente tem sobremesas."
+      },
+      {
+        "ini": 8.32,
+        "fim": 14.68,
+        "texto": "É isso mesmo, pão de alho doce, sorvetes e doces, além de brinquedos pra criançada."
+      },
+      {
+        "ini": 14.68,
+        "fim": 16.2,
+        "texto": "Casa de Carnes Diana."
+      }
+    ]
+  },
+  {
+    "arquivo": "07_elio_cortes.mp3",
+    "duracao": 23.33,
+    "idioma_prob": 1,
+    "texto": "Mais uma vez aqui na Rádio Diana, para te contar sobre os cortes mais saborosos da nossa Casa de Carnes. Você já conhece a nossa Manta na Mostarda? E a nossa Costelinha Ripa Temperada? São uma delícia e com preço muito bom. Corre aqui, garanta a sua Casa de Carnes Diana. Qualidade e sabor em cada detalhe.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 7.4,
+        "texto": "Mais uma vez aqui na Rádio Diana, para te contar sobre os cortes mais saborosos da nossa Casa de Carnes."
+      },
+      {
+        "ini": 7.4,
+        "fim": 10.2,
+        "texto": "Você já conhece a nossa Manta na Mostarda?"
+      },
+      {
+        "ini": 10.2,
+        "fim": 13.3,
+        "texto": "E a nossa Costelinha Ripa Temperada?"
+      },
+      {
+        "ini": 13.3,
+        "fim": 16.3,
+        "texto": "São uma delícia e com preço muito bom."
+      },
+      {
+        "ini": 16.3,
+        "fim": 20.3,
+        "texto": "Corre aqui, garanta a sua Casa de Carnes Diana."
+      },
+      {
+        "ini": 20.3,
+        "fim": 23.1,
+        "texto": "Qualidade e sabor em cada detalhe."
+      }
+    ]
+  },
+  {
+    "arquivo": "08_fola_convite.mp3",
+    "duracao": 30.56,
+    "idioma_prob": 1,
+    "texto": "Olha só quem chegou! Seja muito bem-vindo à Casa de Carnes Diana. Fique à vontade, conheça os nossos produtos e saborei o melhor em carnes da nossa região. E por falar em melhor, já provou o nosso hambúrguer de costela ou a nossa famosa linguiça de costela com tomate seco? Chama um dos nossos atendentes e garanta essa delícia na sua mesa. E não esqueça, agora temos o Clube de Vantagens Diana. Casa de Carnes Diana.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 7.04,
+        "texto": "Olha só quem chegou! Seja muito bem-vindo à Casa de Carnes Diana. Fique à vontade, conheça"
+      },
+      {
+        "ini": 7.04,
+        "fim": 13.6,
+        "texto": "os nossos produtos e saborei o melhor em carnes da nossa região. E por falar em melhor, já"
+      },
+      {
+        "ini": 13.6,
+        "fim": 21.2,
+        "texto": "provou o nosso hambúrguer de costela ou a nossa famosa linguiça de costela com tomate seco?"
+      },
+      {
+        "ini": 21.2,
+        "fim": 26.04,
+        "texto": "Chama um dos nossos atendentes e garanta essa delícia na sua mesa. E não esqueça,"
+      },
+      {
+        "ini": 26.04,
+        "fim": 30.56,
+        "texto": "agora temos o Clube de Vantagens Diana. Casa de Carnes Diana."
+      }
+    ]
+  },
+  {
+    "arquivo": "09_elio_frango.mp3",
+    "duracao": 21.03,
+    "idioma_prob": 1,
+    "texto": "Alô, vinte! Na Rádio Diana, o assunto da vez é o nosso frango temperado, feito diariamente, suculento, cheio de sabor, daqueles que você come e já quer repetir. Que aquela mistura boa e barata para a família inteira presta para um dos nossos atendentes e garanta o seu Casa de Carnes Diana, o sabor que você procura.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 7.12,
+        "texto": "Alô, vinte! Na Rádio Diana, o assunto da vez é o nosso frango temperado, feito diariamente,"
+      },
+      {
+        "ini": 7.12,
+        "fim": 12.84,
+        "texto": "suculento, cheio de sabor, daqueles que você come e já quer repetir. Que aquela mistura boa"
+      },
+      {
+        "ini": 12.84,
+        "fim": 17.92,
+        "texto": "e barata para a família inteira presta para um dos nossos atendentes e garanta o seu Casa"
+      },
+      {
+        "ini": 17.92,
+        "fim": 20.72,
+        "texto": "de Carnes Diana, o sabor que você procura."
+      }
+    ]
+  },
+  {
+    "arquivo": "10_fola_linguica.mp3",
+    "duracao": 18.46,
+    "idioma_prob": 1,
+    "texto": "Vem cá que eu preciso te contar. Já experimentou a nossa linguiça de costela com tomate seco? Ela é famosa aqui na Casa de Carnes Diana. E não é à toa. Vai bem no churrasco, vai bem no almoço de domingo e vai bem em qualquer dia. Aproveite leve a sua Casa de Carnes Diana.",
+    "segmentos": [
+      {
+        "ini": 0.4,
+        "fim": 7.44,
+        "texto": "Vem cá que eu preciso te contar. Já experimentou a nossa linguiça de costela com tomate seco? Ela é"
+      },
+      {
+        "ini": 7.44,
+        "fim": 13.24,
+        "texto": "famosa aqui na Casa de Carnes Diana. E não é à toa. Vai bem no churrasco, vai bem no almoço de"
+      },
+      {
+        "ini": 13.24,
+        "fim": 18.32,
+        "texto": "domingo e vai bem em qualquer dia. Aproveite leve a sua Casa de Carnes Diana."
+      }
+    ]
+  },
+  {
+    "arquivo": "11_elio_sobremesa.mp3",
+    "duracao": 19.91,
+    "idioma_prob": 1,
+    "texto": "Ah, papai, mamãe, atenção! Na Casa de Carnes Diana tem coisa boa pra criançada também. Sorvetes, doce, espão de alho doce e brinquedos. Enquanto você escolhe a carne, os pequenos já ficam de olho nas novidades. Vem em família. Casa de Carnes Diana.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 8.84,
+        "texto": "Ah, papai, mamãe, atenção! Na Casa de Carnes Diana tem coisa boa pra criançada também. Sorvetes,"
+      },
+      {
+        "ini": 8.84,
+        "fim": 15.2,
+        "texto": "doce, espão de alho doce e brinquedos. Enquanto você escolhe a carne, os pequenos já ficam"
+      },
+      {
+        "ini": 15.2,
+        "fim": 19.64,
+        "texto": "de olho nas novidades. Vem em família. Casa de Carnes Diana."
+      }
+    ]
+  },
+  {
+    "arquivo": "12_fola_clube.mp3",
+    "duracao": 22.52,
+    "idioma_prob": 1,
+    "texto": "Quer saber um segredo? Quem é do Clube de Vantagens Diana tem ofertas e descontos exclusivos, é isso mesmo, promoção que só o pessoal do clube aproveita. Então, não fica de fora, né? Faça seu cadastro no site casadecarnesdiana.com.br e some pontos em toda a compra. Casa de Vantagens Diana.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 8.0,
+        "texto": "Quer saber um segredo? Quem é do Clube de Vantagens Diana tem ofertas e descontos exclusivos, é isso"
+      },
+      {
+        "ini": 8.0,
+        "fim": 14.0,
+        "texto": "mesmo, promoção que só o pessoal do clube aproveita. Então, não fica de fora, né? Faça"
+      },
+      {
+        "ini": 14.0,
+        "fim": 22.0,
+        "texto": "seu cadastro no site casadecarnesdiana.com.br e some pontos em toda a compra. Casa de"
+      },
+      {
+        "ini": 22.0,
+        "fim": 24.0,
+        "texto": "Vantagens Diana."
+      }
+    ]
+  },
+  {
+    "arquivo": "13_elio_frango.mp3",
+    "duracao": 19.24,
+    "idioma_prob": 1,
+    "texto": "Está sem tempo, mas quer comer bem? Então a dica da Rádio Diana é o nosso frango temperado, feito todos os dias com muita qualidade e sabor. É só levar e preparar. Também temos frangos congelados para você que gosta de se programar. Casa de Carnes Diana. Praticidade e sabor para a sua rotina.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 2.2,
+        "texto": "Está sem tempo, mas quer comer bem?"
+      },
+      {
+        "ini": 2.2,
+        "fim": 8.56,
+        "texto": "Então a dica da Rádio Diana é o nosso frango temperado, feito todos os dias com muita qualidade"
+      },
+      {
+        "ini": 8.56,
+        "fim": 9.56,
+        "texto": "e sabor."
+      },
+      {
+        "ini": 9.56,
+        "fim": 10.96,
+        "texto": "É só levar e preparar."
+      },
+      {
+        "ini": 10.96,
+        "fim": 14.84,
+        "texto": "Também temos frangos congelados para você que gosta de se programar."
+      },
+      {
+        "ini": 14.84,
+        "fim": 16.44,
+        "texto": "Casa de Carnes Diana."
+      },
+      {
+        "ini": 16.44,
+        "fim": 18.92,
+        "texto": "Praticidade e sabor para a sua rotina."
+      }
+    ]
+  },
+  {
+    "arquivo": "14_fola_mercearia.mp3",
+    "duracao": 21.2,
+    "idioma_prob": 1,
+    "texto": "Quer dar aquele toque especial na refeição? Aqui na Cadas de Carnes Diana você encontra temperos, molhos e farofas para deixar tudo ainda mais gostoso. E ainda tem a nossa mini-merciaria, com os itens que você precisa no dia a dia. Uma parada só e a compra está completa. Casa de Carnes Diana.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 6.96,
+        "texto": "Quer dar aquele toque especial na refeição? Aqui na Cadas de Carnes Diana você encontra temperos,"
+      },
+      {
+        "ini": 6.96,
+        "fim": 13.96,
+        "texto": "molhos e farofas para deixar tudo ainda mais gostoso. E ainda tem a nossa mini-merciaria,"
+      },
+      {
+        "ini": 13.96,
+        "fim": 20.96,
+        "texto": "com os itens que você precisa no dia a dia. Uma parada só e a compra está completa. Casa de Carnes Diana."
+      }
+    ]
+  },
+  {
+    "arquivo": "15_elio_clube.mp3",
+    "duracao": 27.6,
+    "idioma_prob": 1,
+    "texto": "Ei, você! É você mesmo! Sabia que cada compra na Casa de Carnes Diana pode virar ponto no seu bolso? Com o Clube de Vantagens Diana, todo ponto que você junta vira troca por produtos aqui no Açougue. É o churrasco da semana somando pontos para retirada de brindes depois. E quando tiver oferta exclusiva, você também participa. Cadastre-se no site casadecarnesdiana.com.br. Clube de Vantagens Diana.",
+    "segmentos": [
+      {
+        "ini": 0.24,
+        "fim": 8.0,
+        "texto": "Ei, você! É você mesmo! Sabia que cada compra na Casa de Carnes Diana pode virar ponto no seu bolso?"
+      },
+      {
+        "ini": 8.0,
+        "fim": 13.44,
+        "texto": "Com o Clube de Vantagens Diana, todo ponto que você junta vira troca por produtos aqui no Açougue."
+      },
+      {
+        "ini": 13.44,
+        "fim": 19.36,
+        "texto": "É o churrasco da semana somando pontos para retirada de brindes depois. E quando tiver oferta"
+      },
+      {
+        "ini": 19.36,
+        "fim": 27.44,
+        "texto": "exclusiva, você também participa. Cadastre-se no site casadecarnesdiana.com.br. Clube de Vantagens Diana."
+      }
+    ]
+  },
+  {
+    "arquivo": "16_fola_suinas.mp3",
+    "duracao": 24.29,
+    "idioma_prob": 1,
+    "texto": "Estou aqui de novo! Aqui é a locutora da Rádio Diana e eu vim te contar um segredo. A gente trabalha com carne de porco caipira, caipira mesmo, com aquele sabor da roça. Hum, que delícia! E tem mais, panceta e lombo suíno seringado, que já é famosa aqui na região, hein? Vem experimentar as nossas carnes suínas. Casa de Carnes Diana, trazendo o melhor pra você.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 6.72,
+        "texto": "Estou aqui de novo! Aqui é a locutora da Rádio Diana e eu vim te contar um segredo. A gente trabalha"
+      },
+      {
+        "ini": 6.72,
+        "fim": 13.8,
+        "texto": "com carne de porco caipira, caipira mesmo, com aquele sabor da roça. Hum, que delícia!"
+      },
+      {
+        "ini": 13.8,
+        "fim": 19.12,
+        "texto": "E tem mais, panceta e lombo suíno seringado, que já é famosa aqui na região, hein? Vem"
+      },
+      {
+        "ini": 19.12,
+        "fim": 24.08,
+        "texto": "experimentar as nossas carnes suínas. Casa de Carnes Diana, trazendo o melhor pra você."
+      }
+    ]
+  },
+  {
+    "arquivo": "17_elio_bebidas.mp3",
+    "duracao": 24.26,
+    "idioma_prob": 1,
+    "texto": "Atenção amigo ouvinte, você está na Rádio Diana e vem cá, o que vai ter pra beber? Aqui na Casa de Carnes Diana você encontra o mix perfeito, cervejas de vários tipos, bebidas destiladas, refrigerantes, águas e energéticos, tudo isso em um só lugar. Casa de Carnes Diana.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 7.0,
+        "texto": "Atenção amigo ouvinte, você está na Rádio Diana e vem cá, o que vai ter pra beber?"
+      },
+      {
+        "ini": 7.0,
+        "fim": 14.6,
+        "texto": "Aqui na Casa de Carnes Diana você encontra o mix perfeito, cervejas de vários tipos, bebidas"
+      },
+      {
+        "ini": 14.6,
+        "fim": 24.0,
+        "texto": "destiladas, refrigerantes, águas e energéticos, tudo isso em um só lugar. Casa de Carnes Diana."
+      }
+    ]
+  },
+  {
+    "arquivo": "18_fola_frango.mp3",
+    "duracao": 17.41,
+    "idioma_prob": 1,
+    "texto": "Seja muito bem-vindo à Casa de Carnes Diana. Além dos cortes bovinos e suínos, a gente também tem frangos congelados e frangos temperados todos os dias, com muita qualidade e sabor. Casa de Carnes Diana, onde qualidade e preço justo andam juntos.",
+    "segmentos": [
+      {
+        "ini": 0.11,
+        "fim": 4.21,
+        "texto": "Seja muito bem-vindo à Casa de Carnes Diana."
+      },
+      {
+        "ini": 4.21,
+        "fim": 10.39,
+        "texto": "Além dos cortes bovinos e suínos, a gente também tem frangos congelados e frangos temperados todos"
+      },
+      {
+        "ini": 10.39,
+        "fim": 13.23,
+        "texto": "os dias, com muita qualidade e sabor."
+      },
+      {
+        "ini": 13.23,
+        "fim": 17.21,
+        "texto": "Casa de Carnes Diana, onde qualidade e preço justo andam juntos."
+      }
+    ]
+  },
+  {
+    "arquivo": "19_elio_clube.mp3",
+    "duracao": 25.07,
+    "idioma_prob": 1,
+    "texto": "Anota aí, amigo ouvinte! É rapidinho! Abra o site casadacarnesdiana.com.br, faça o seu cadastro no Clube de Vantagens Diana e comece a juntar pontos a cada compra. Os pontos viram trocas por produtos aqui mesmo no Asog, além de ofertas exclusivas pra você. Casa de Carnes Diana. Aqui, quem é cliente, é da família.",
+    "segmentos": [
+      {
+        "ini": 0.0,
+        "fim": 8.8,
+        "texto": "Anota aí, amigo ouvinte! É rapidinho! Abra o site casadacarnesdiana.com.br, faça o seu cadastro"
+      },
+      {
+        "ini": 8.8,
+        "fim": 15.44,
+        "texto": "no Clube de Vantagens Diana e comece a juntar pontos a cada compra. Os pontos viram trocas"
+      },
+      {
+        "ini": 15.44,
+        "fim": 22.6,
+        "texto": "por produtos aqui mesmo no Asog, além de ofertas exclusivas pra você. Casa de Carnes Diana."
+      },
+      {
+        "ini": 22.6,
+        "fim": 24.8,
+        "texto": "Aqui, quem é cliente, é da família."
+      }
+    ]
+  }
+]

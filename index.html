@@ -104,6 +104,7 @@
       <button class="sec" onclick="proximo()">⏭️ Próxima</button>
       <button id="btnTocarAgora" onclick="tocarLocalAgora()">🎙️ Tocar minha música agora</button>
       <button class="sec" onclick="reconectarPlayer()">🔄 Reconectar YouTube</button>
+      <button class="sec" onclick="liberarBloqueadosUI()">🔓 Liberar bloqueados</button>
     </div>
     <div style="margin-top:8px">
       <label><input type="checkbox" id="autoDJ" checked> AutoDJ ligado (intercalar automático)</label>
@@ -164,6 +165,7 @@ function carregarLocal() {
   try {
     const v = localStorage.getItem('sr_yt');
     if (v) document.getElementById('ytUrls').value = v;
+    else document.getElementById('ytUrls').value = ['8TiF8PHSeFU','YM35u7hcTH4','nh074780g9U','LvrYhgxxwRk','6cwF8BVEW7Q'].map(function(i){ return 'https://www.youtube.com/watch?v=' + i; }).join('\n'); // seed inicial (links já testados como embeddable)
     const n = localStorage.getItem('sr_n'); if (n) document.getElementById('cfgCadaN').value = n;
     const m = localStorage.getItem('sr_min'); if (m) document.getElementById('cfgCadaMin').value = m;
   } catch(e){}
@@ -177,6 +179,9 @@ let locais = [], localIndex = 0;
 let tocandoLocal = false, timerMin = null, minCont = 0;
 let tocandoYT = false, ytInicial = null; // tocandoYT = está tocando YT agora; ytInicial = vídeo a abrir ao restaurar
 let pausado = false, retryT = null;     // pausado = PAUSAR ligado: nada toca sozinho; retryT = tentativas pendentes
+let tentativas = {};              // retentativas de erro de contexto (152/153), por vídeo
+let ytCarregandoId = null;        // vídeo pedido mais recentemente ao player (p/ atribuir o erro ao dono certo)
+let pendingRetryId = null;        // vídeo p/ retocar quando o player recriado ficar pronto
 
 function log(msg) {
   const el = document.getElementById('log');
@@ -200,12 +205,16 @@ function criarPlayer(videoId) {
   try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch(e){}
   document.getElementById('yt-player').innerHTML = '';
   ytReady = false;
+  const vidEfetivo = videoId || ytInicial || 'K44oVjSPbbk';
+  ytCarregandoId = vidEfetivo; // último vídeo pedido ao player (p/ atribuir o erro ao dono certo)
   ytPlayer = new YT.Player('yt-player', {
     height: '100%', width: '100%',
-    videoId: videoId || ytInicial || 'K44oVjSPbbk',
+    videoId: vidEfetivo,
     playerVars: { rel: 0, autoplay: 0, origin: location.origin, enablejsapi: 1 },
     events: {
-      'onReady': () => { ytReady = true; log('✅ Player YouTube pronto. Pode apertar Iniciar.'); setStatus('✅ Player pronto. Aperte Iniciar rádio.'); try{ajustarVolumes();}catch(e){} },
+      'onReady': () => { ytReady = true; log('✅ Player YouTube pronto. Pode apertar Iniciar.'); setStatus('✅ Player pronto. Aperte Iniciar rádio.'); try{ajustarVolumes();}catch(e){}
+        if (pendingRetryId) { const alvoR = pendingRetryId; pendingRetryId = null; if (!pausado) { try { tocarYT(alvoR); } catch(e){} } }
+      },
       'onStateChange': onYTState,
       'onError': (e)=> onYTErro(e.data)
     }
@@ -214,16 +223,30 @@ function criarPlayer(videoId) {
 function onYouTubeIframeAPIReady() { criarPlayer(ytInicial || ytIds[0] || 'K44oVjSPbbk'); }
 function reconectarPlayer() {
   if (typeof YT === 'undefined' || !YT.Player) { log('⏳ API ainda baixando... aguarde 5s e tente de novo.'); setStatus('⏳ Baixando API do YouTube... aguarde.'); return; }
+  tentativas = {}; pendingRetryId = null; // reconectar manual zera a contagem de retentativas
   log('🔄 Reconectando player...'); setStatus('🔄 Reconectando...');
   criarPlayer(ytInicial || ytIds[0] || 'K44oVjSPbbk');
 }
 setTimeout(()=>{ if(!ytReady) log('⚠️ Se player não conectou: desative AdBlock pra youtube.com e clique em 🔄 Reconectar.'); }, 8000);
 
-// ===== Vídeos bloqueados/privados (erro 100/101/150/152/153) =====
-let bloqueados = new Set();
-try { bloqueados = new Set(JSON.parse(localStorage.getItem('sr_bloq') || '[]')); } catch(e){ bloqueados = new Set(); }
-function salvarBloqueados(){ try { localStorage.setItem('sr_bloq', JSON.stringify([...bloqueados])); } catch(e){} }
+// ===== Vídeos bloqueados/privados =====
+// 100/101 = o VÍDEO não pode tocar (privado/removido/embed proibido): marca, persiste e pula.
+// 2/5/150/152/153 = erro de CONTEXTO do player (não é o vídeo): recria o player e tenta de novo (2x)
+//   ANTES de marcar — e o bloqueio, se vier, vale SÓ nesta sessão (não persiste no navegador).
+//   Foi esse erro de contexto persistido que travava a playlist inteira ("nenhum vídeo pode tocar").
+let bloqueados = new Set();      // quem está bloqueado agora (sessão + persistidos)
+let bloqPersist = new Set();     // só 100/101 — único que vai pro localStorage (sr_bloq)
+try { bloqPersist = new Set(JSON.parse(localStorage.getItem('sr_bloq') || '[]')); } catch(e){ bloqPersist = new Set(); }
+bloqueados = new Set(bloqPersist);
+function salvarBloqueados(){ try { localStorage.setItem('sr_bloq', JSON.stringify([...bloqPersist])); } catch(e){} }
+function estaBloqueado(id){ return bloqueados.has(id); }
 function idBloqueado(id){ return bloqueados.has(id); }
+function zerarBloqueados(){ bloqueados = new Set(); bloqPersist = new Set(); tentativas = {}; salvarBloqueados(); }
+function liberarBloqueadosUI(){
+  zerarBloqueados(); renderYTList(); renderFila();
+  log('🔓 Vídeos bloqueados liberados — tentando a playlist do zero.');
+  setStatus('🔓 Bloqueios liberados. Aperte <b>▶️ Iniciar rádio</b>.');
+}
 function proximoIdDisponivel() {
   const total = ytIds.length; if (!total) return null;
   for (let k = 0; k < total; k++) {
@@ -235,18 +258,35 @@ function proximoIdDisponivel() {
 }
 function onYTErro(code) {
   code = Number(code);
-  const alvo = (ytAtualPos >= 0 && ytIds[ytAtualPos]) ? ytIds[ytAtualPos] : null;
-  const embed = [2, 100, 101, 150, 152, 153].includes(code);
-  log(`❌ Erro YT ${code}` + (alvo ? ` no vídeo ${alvo}` : '') + (embed ? ' — vídeo privado/removido ou dono bloqueou o embed.' : ' (erro do player).'));
-  if (!embed) return;
-  if (alvo) { bloqueados.add(alvo); salvarBloqueados(); }
+  const alvo = ytCarregandoId || ((ytAtualPos >= 0 && ytIds[ytAtualPos]) ? ytIds[ytAtualPos] : null);
+  const permanente = [100, 101].includes(code);
+  const contexto = [2, 5, 150, 152, 153].includes(code); // 150 incluso: já falhou 1x ao carregar e depois tocou normal — retry antes de bloquear
+  if (!permanente && !contexto) { log(`❌ Erro YT ${code}` + (alvo ? ` no vídeo ${alvo}` : '') + ' (erro do player).'); return; }
+  if (contexto) {
+    tentativas[alvo || '_'] = (tentativas[alvo || '_'] || 0) + 1;
+    if (!pausado && tentativas[alvo || '_'] <= 2) {
+      log(`⚠️ Erro YT ${code}` + (alvo ? ` no vídeo ${alvo}` : '') + ` (contexto do player, tentativa ${tentativas[alvo || '_']}/2) — recriando o player...`);
+      setStatus('⚠️ Erro de contexto do player — recriando e tentando de novo...');
+      pendingRetryId = alvo;
+      setTimeout(()=>{ if (!pausado) criarPlayer(alvo || undefined); }, 800);
+      return;
+    }
+    if (alvo) bloqueados.add(alvo); // só sessão: NÃO persiste (pode ser o contexto, não o vídeo)
+    log(`⚠️ Erro YT ${code}` + (alvo ? ` no vídeo ${alvo}` : '') + ': bloqueado só nesta sessão (erro de contexto após 2 retentativas). Se todos falharem assim, o problema é o player/extensão — 🔄 Reconectar ou janela anônima.');
+  } else {
+    log(`❌ Erro YT ${code}` + (alvo ? ` no vídeo ${alvo}` : '') + ' — vídeo privado/removido ou dono bloqueou o embed.');
+    if (alvo) { bloqueados.add(alvo); bloqPersist.add(alvo); salvarBloqueados(); }
+  }
   const prox = proximoIdDisponivel();
   if (prox) {
-    setStatus('⚠️ Vídeo indisponível — pulando para o próximo...');
-    setTimeout(()=>{ if (!pausado) tocarYT(prox); }, 1200);
+    if (pausado) { setStatus('⏸️ Pausado — o erro foi anotado, mas nada toca sozinho. Aperte <b>▶️ Iniciar rádio</b> ou <b>⏭️ Próxima</b>.'); }
+    else {
+      setStatus('⚠️ Vídeo indisponível — pulando para o próximo...');
+      setTimeout(()=>{ if (!pausado) tocarYT(prox); }, 1200);
+    }
   } else {
     tocandoYT = false; renderYTList(); renderFila();
-    setStatus('❌ Nenhum vídeo dessa playlist pode tocar (privado, removido ou bloqueado pelo dono). Cole outro link.');
+    setStatus('❌ Nenhum vídeo tocou. Erro 150/152/153 = contexto do player: clique em 🔄 Reconectar ou teste em janela anônima. Erro 100/101 = cole outros links e clique em Carregar YouTube.');
   }
 }
 
@@ -255,7 +295,7 @@ function carregarYT() {
   ytIds = linhas.map(extrairID).filter(Boolean);
   ytIndex = 0; ytTocadosDesdeLocal = 0; ytAtualPos = -1; tocandoYT = false;
   if (!ytIds.length) { alert('Cole ao menos 1 link válido do YouTube.'); return; }
-  bloqueados = new Set(); salvarBloqueados(); // playlist nova: tenta de novo do zero
+  zerarBloqueados(); // playlist nova: tenta de novo do zero
   ytInicial = null;
   salvarLocal(); guardarPos();
   log(`✅ ${ytIds.length} vídeos carregados.`);
@@ -277,10 +317,17 @@ function restaurarPlaylist() {
   tocandoYT = false;
   // não abre o player num vídeo que já falhou: procura o primeiro disponível
   let iniPos = (ytAtualPos >= 0) ? ytAtualPos : 0;
+  let achou = false;
   for (let k = 0; k < ytIds.length; k++) {
     const p = (iniPos + k) % ytIds.length;
-    if (!bloqueados.has(ytIds[p])) { iniPos = p; break; }
+    if (!estaBloqueado(ytIds[p])) { iniPos = p; achou = true; break; }
   }
+  if (!achou && ytIds.length) {
+    // todos marcados (era o veneno antigo do 152/153 persistido): libera e tenta do zero
+    zerarBloqueados();
+    log('🔓 Todos os vídeos estavam marcados como bloqueados — liberados automaticamente. Se falhar de novo, limpe com o botão 🔓 Liberar bloqueados.');
+  }
+  ytAtualPos = iniPos;
   ytInicial = ytIds[iniPos];
   renderYTList(); renderFila();
   const onde = ytAtualPos >= 0 ? `último: ${ytAtualPos+1}/${ytIds.length}` : 'começa do 1º';
@@ -296,12 +343,12 @@ function renderYTList() {
     return t ? new Date(t).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
   } catch(e){ return ''; } })();
   const prox = ytIds.length ? (ytIndex % ytIds.length) : -1;
-  const nBloq = ytIds.filter(id => bloqueados.has(id)).length;
+  const nBloq = ytIds.filter(id => estaBloqueado(id)).length;
   document.getElementById('ytCount').textContent = ytIds.length
     ? `${ytIds.length} vídeos na programação 💾 salva no navegador${quando ? ' em ' + quando : ''}${nBloq ? ` · ⛔ ${nBloq} bloqueado(s)` : ''}`
     : 'Nenhum vídeo ainda.';
   box.innerHTML = ytIds.map((id,i)=>{
-    const bloq = bloqueados.has(id);
+    const bloq = estaBloqueado(id);
     const ativo = (!bloq && i === ytAtualPos && !tocandoLocal && tocandoYT) ? 'tocando' : '';
     const badge = bloq ? '⛔ BLOQUEADO'
                 : (i === ytAtualPos && !tocandoLocal && tocandoYT) ? '▶️ TOCANDO'
@@ -317,7 +364,7 @@ function renderYTList() {
 }
 function tocarYTPos(i, tent) {
   tent = tent || 0;
-  if (ytIds[i] && bloqueados.has(ytIds[i])) {
+  if (ytIds[i] && estaBloqueado(ytIds[i])) {
     setStatus('⛔ Esse vídeo está bloqueado (privado/removido). Cole outro link e clique em Carregar YouTube.');
     log('⛔ Vídeo bloqueado: ' + ytIds[i]); return;
   }
@@ -332,7 +379,7 @@ function tocarYTPos(i, tent) {
 
 function onYTState(e) {
   // 0 = ended, 1 = playing, 2 = paused
-  if (e.data === 1) { pausado = false; tocandoYT = true; }   // tocou = usuário mandou tocar
+  if (e.data === 1) { pausado = false; tocandoYT = true; if (ytCarregandoId) tentativas[ytCarregandoId] = 0; }   // tocou = usuário mandou tocar (e zera retentativas)
   if (e.data === 2) { tocandoYT = false; }
   if (e.data === 1 && !tocandoLocal && ytAtualPos>=0 && ytIds[ytAtualPos]) {
     if (!fadeIv) { try { if (ytPlayer && ytPlayer.setVolume) ytPlayer.setVolume(ytEff(ytIds[ytAtualPos])); } catch(_){} }
@@ -599,6 +646,7 @@ function tocarYT(id) {
   tocandoLocal = false;
   preFadeYT = false;
   localAudio.pause();
+  ytCarregandoId = id;
   ytAtualPos = ytIds.indexOf(id);
   tocandoYT = true;
   guardarPos();
@@ -632,6 +680,7 @@ function iniciarRadio(tent) {
   if (!ytIds.length) carregarYT();
   if (!ytIds.length) return;
   salvarLocal();
+  if (bloqueados.size) { zerarBloqueados(); log('🔓 Bloqueios limpos ao iniciar — tentando a playlist do zero.'); }
   // libera áudio no celular (precisa de 1 toque)
   try { localAudio.muted = true; localAudio.play().then(()=>localAudio.pause()).catch(()=>{}); localAudio.muted = false; } catch(e){}
   ligarTimerMin();
